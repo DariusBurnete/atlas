@@ -69,7 +69,7 @@ export function MapView({ className = "" }: MapViewProps) {
       aria-label="Interactive map"
       className={`relative h-full min-h-105 w-full overflow-hidden rounded-xl bg-slate-950 ${className}`}
     >
-      <div ref={containerRef} className="absolute inset-0" />
+      <div ref={containerRef} className="absolute inset-0 w-full h-full" />
 
       {loadState === "loading" && (
         <div

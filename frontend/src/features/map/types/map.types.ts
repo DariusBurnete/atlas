@@ -1,8 +1,8 @@
 import type { MapOptions } from "maplibre-gl";
 
 export type MapCoordinates = {
-  longitude: number;
-  latitude: number;
+  lng: number;
+  lat: number;
 };
 
 export type MapConfiguration = Pick<
