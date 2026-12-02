@@ -2,95 +2,147 @@
 
 ## Foreword
 
-Phase 1 did not need a test plan as it only represents the foremost basis for the upcoming features such as the ones contained within Phase 2.
+Phase 1 did not need a test plan as it only represents the foremost
+basis for the upcoming features such as the ones contained within Phase
+2.
 
 ## 1. Plan information
 
-- **Project:** ATLAS
-- **Phase:** Phase 2 – Map and country foundations
-- **Feature covered by this initial plan:** Map Foundation
-- **Status:** Draft; update after implementation and execution
-- **Related strategy:** `docs/qa/test-strategy.md`
+-   **Project:** ATLAS
+-   **Phase:** Phase 2 -- Map and country foundations
+-   **Features covered:** Map Foundation, Map Configuration, Country
+    Data, Country Selection, Random Country Selection and Selection
+    Persistence
+-   **Status:** In progress
+-   **Related strategy:** `docs/qa/test-strategy.md`
 
 ## 2. Objective
 
-Verify that the initial MapLibre map is displayed and supports the basic interactions required as a foundation for later country selection and attraction discovery.
+Verify that the map and country-related functionality introduced in
+Phase 2 works as intended and provides a reliable foundation for later
+attraction discovery and trip planning.
+
+Testing will cover map initialization and interaction, map
+configuration, country data, country selection, random initial country
+selection and persistence of the selected country according to the
+defined requirements.
 
 ## 3. Scope
 
 ### In scope
 
-- Map initialization and rendering
-- Dark map style loading
-- Pan/drag interaction
-- Zoom in and zoom out
-- Map container resizing
-- Map lifecycle and cleanup during React component unmount/remount
-- Loading and error feedback
-- Browser console and network errors relevant to map loading
+-   Map initialization and rendering
+-   Map style loading and configuration
+-   Default map center and zoom levels
+-   Map pan/drag and zoom interactions
+-   Map controls and container resizing
+-   Map lifecycle and cleanup during React component unmount/remount
+-   Loading and error feedback
+-   Country data, including country names and geographic coordinates
+-   Country selection and the corresponding map camera update
+-   Random initial country selection
+-   Persistence of the selected country after page refresh or
+    navigation, according to the implemented requirements
+-   Browser console and network errors relevant to map and country data
+    loading
+-   Regression testing of previously implemented Phase 2 functionality
+    after changes
 
 ### Out of scope
 
-- Country selector and random country selection
-- Attraction markers and category filters
-- 2D/3D switching
-- Route drawing and route animation
-- Trip saving and persistence
-- Backend API behavior
+-   Attraction and POI data integration and markers
+-   Attraction category filters and marker customization
+-   Attraction selection and visited states
+-   2D/3D switching and advanced 3D map features
+-   Route drawing and route animation
+-   Trip saving and persistence
+-   Transport, distance, time and cost estimates
+-   Backend API behavior not introduced as part of Phase 2
 
 ## 4. Test approach
 
-1. Review acceptance criteria and test cases before execution.
-2. Perform manual functional checks in the target browser.
-3. Perform exploratory testing around resizing, repeated interactions, slow/failed network and navigation away from the map.
-4. Inspect browser console and network requests for map-style/tile failures.
-5. Add automated tests where they provide reliable value. Map rendering depends on WebGL and external tile services, so avoid treating a mocked component test as proof that the real map renders correctly.
-6. Retest defects after fixes and run relevant regression checks.
+1.  Review the Phase 2 requirements, acceptance criteria and
+    feature-specific test cases before execution.
+2.  Perform manual functional checks for each implemented feature in the
+    target browser.
+3.  Perform exploratory testing around map interactions, country
+    selection, repeated actions, page refreshes, navigation and relevant
+    network conditions.
+4.  Inspect browser console and network requests for map-style, tile and
+    country-data loading failures.
+5.  Verify that selecting a country updates the map correctly and that
+    random selection and persistence behave according to the
+    requirements.
+6.  Add automated tests where they provide reliable value. Map rendering
+    depends on WebGL and external tile services, so avoid treating a
+    mocked component test as proof that the real map renders correctly.
+7.  Retest defects after fixes and run relevant regression checks across
+    the Phase 2 features.
+8.  Record execution results, defects and relevant evidence in the
+    corresponding QA documents.
 
-## 5. Test environment
+## 5. Risks and dependencies
 
-Record actual values during execution:
+-   Map style and tile services require network access.
+-   External provider availability, rate limits, missing resources or
+    style changes can affect map rendering.
+-   WebGL support and graphics drivers can affect map display and
+    interaction.
+-   A map container with zero or incorrect dimensions can appear blank.
+-   React lifecycle behavior can expose duplicate map instances or
+    incomplete cleanup.
+-   Country data may contain incorrect, incomplete or inconsistent names
+    and geographic coordinates.
+-   Incorrect country coordinates or camera settings can cause the map
+    to focus on the wrong location or display a country poorly.
+-   Random country selection may not behave consistently if the
+    selection logic or available country data is incorrect.
+-   Persistence mechanisms may fail to retain the selected country after
+    a refresh or navigation.
+-   Browser automation may require a real browser with WebGL support for
+    meaningful rendering checks.
 
-- OS: ____________________
-- Browser/version: ____________________
-- Viewport: ____________________
-- Git commit/build: ____________________
-- Network: ____________________
-- Date/time and tester: ____________________
+## 6. Entry criteria
 
-## 6. Risks and dependencies
+-   The frontend can be started successfully.
+-   Required dependencies for the Phase 2 features are installed.
+-   The MapLibre map is integrated into a visible container with
+    non-zero dimensions.
+-   The intended map style and configuration are available.
+-   Country data required for the implemented functionality is
+    available.
+-   Phase 2 feature requirements and acceptance criteria are defined and
+    reviewed.
+-   Relevant feature-specific test cases are prepared.
 
-- Map style and tile services require network access.
-- External provider availability, rate limits or style changes can affect results.
-- WebGL support and graphics drivers can affect rendering.
-- A map container with zero or incorrect dimensions can appear blank.
-- React lifecycle behavior can expose duplicate map instances or incomplete cleanup.
-- Browser automation may require a real browser with WebGL support for meaningful rendering checks.
+## 7. Exit criteria
 
-## 7. Entry criteria
+-   All applicable planned tests for the implemented Phase 2 features
+    have an execution result.
+-   Failed and blocked tests are documented.
+-   Critical/high-severity defects are fixed or explicitly accepted with
+    rationale.
+-   Relevant fixes have been retested.
+-   Regression testing has been performed for affected Phase 2
+    functionality.
+-   Remaining risks, external dependencies and untested areas are
+    recorded.
+-   The Phase 2 test summary reflects the actual execution results.
 
-- The frontend can be started successfully.
-- MapLibre dependency is installed.
-- MapView is integrated into a visible container with a non-zero height.
-- The intended map style URL is configured.
-- Acceptance criteria and test cases are reviewed.
+## 8. Deliverables
 
-## 8. Exit criteria
+-   Test strategy: `docs/qa/test-strategy.md`
+-   Feature-specific test cases: `docs/qa/test-cases/`
+-   Feature-specific execution records: `docs/qa/test-execution/`
+-   Defects: `docs/qa/bug-reports/`
+-   Evidence: `docs/qa/evidence/`
+-   Test summary: `docs/qa/test-summary.md`
 
-- All applicable planned tests have an execution result.
-- Failed and blocked tests are documented.
-- Critical/high-severity defects are fixed or explicitly accepted with rationale.
-- Relevant fixes have been retested.
-- Remaining risks and external dependencies are recorded.
+Feature-specific test cases and execution records should be added or
+updated as each Phase 2 feature is implemented and tested.
 
-## 9. Deliverables
+## 9. Risks after testing
 
-- Test cases: `docs/qa/test-cases/map-foundation.md`
-- Execution record: `docs/qa/test-execution/map-foundation-execution-001.md`
-- Defects: `docs/qa/bug-reports/`
-- Evidence: `docs/qa/evidence/map-foundation/`
-- Summary: `docs/qa/test-summary.md`
-
-## 10. Risks after testing
-
-Record any untested browsers, devices, network conditions or known limitations here before closing the feature.
+Record any untested browsers, devices, network conditions, country-data
+limitations, external service dependencies or known issues here before
+closing Phase 2.

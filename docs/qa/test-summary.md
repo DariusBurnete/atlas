@@ -2,21 +2,22 @@
 
 ## Current status
 
+*In progress*
 No test results have been reported yet. Do not interpret unexecuted tests as passed.
 
-## Feature summaries
+## Phase 2 Feature summaries
 
 ### Phase 2 – Map Foundation
 
 - Test cases designed: 10
-- Executed: 0
-- Passed: 0
-- Failed: 0
+- Executed: 10
+- Passed: 9
+- Failed: 1
 - Blocked: 0
-- Not run: 10
+- Not run: 0
 - Open defects: 0 recorded
 
-## Overall assessment
+## Phase 2 Overall assessment
 
 **Status:** Not assessed – execution pending.
 
