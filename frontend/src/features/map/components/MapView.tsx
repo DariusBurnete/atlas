@@ -4,12 +4,15 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 import { createMapConfiguration } from "../services/mapService";
 import type { MapLoadState } from "../types/map.types";
+import type { Country } from "../../country/types/country.types";
 
 type MapViewProps = {
-  className?: string;
+  className?: string
+  selectedCountry: Country | null
+  selectionVersion: number
 };
 
-export function MapView({ className = "" }: MapViewProps) {
+export function MapView({ className, selectedCountry, selectionVersion }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [loadState, setLoadState] = useState<MapLoadState>("loading");
@@ -63,6 +66,18 @@ export function MapView({ className = "" }: MapViewProps) {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if(!mapRef.current || !selectedCountry) {
+      return;
+    }
+
+    mapRef.current.flyTo({
+      center: selectedCountry.center,
+      zoom: selectedCountry.defaultZoom,
+      essential: true
+    });
+  }, [selectedCountry, selectionVersion]);
 
   return (
     <section

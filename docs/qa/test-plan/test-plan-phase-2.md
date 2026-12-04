@@ -10,7 +10,7 @@ basis for the upcoming features such as the ones contained within Phase
 
 -   **Project:** ATLAS
 -   **Phase:** Phase 2 -- Map and country foundations
--   **Features covered:** Map Foundation, Map Configuration, Country
+-   **Features covered:** Map Foundation, Country
     Data, Country Selection, Random Country Selection and Selection
     Persistence
 -   **Status:** In progress

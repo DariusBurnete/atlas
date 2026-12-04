@@ -2,6 +2,10 @@ import { expect, test, describe } from 'vitest'
 import { getAllCountries, getCountryByCode } from '../../../src/features/country/services/countryService';
 import { countries } from '../../../src/features/country/data/countries';
 
+test('log the existence of the countries array of objects', () => { //uses the "--silent=false" option
+    console.log(countries);
+})
+
 test('return all existing defined countries', () => {
     expect(getAllCountries()).toBe(countries);
 })
