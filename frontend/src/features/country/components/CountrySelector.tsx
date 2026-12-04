@@ -41,7 +41,7 @@ export function CountrySelector({ className, onSelect }: CountrySelectorProps) {
     return (
         <div ref={dropdownRef} className="relative">
             <Button
-                text={selectedCountry?.name ?? "Select country"}
+                text={selectedCountry?.name === undefined ? "Select country" : `Selected country: ${selectedCountry?.name}`}
                 className={`${className} flex items-center justify-between gap-3`}
                 onClick={() => setIsOpen((previous) => !previous)}
             />
@@ -50,7 +50,7 @@ export function CountrySelector({ className, onSelect }: CountrySelectorProps) {
                 <ul
                     role="listbox"
                     aria-label="Available countries"
-                    className="absolute left-0 top-full z-50 mt-2 max-h-60 w-full min-w-48 overflow-y-auto rounded-lg border border-gray-700 bg-gray-800 py-1 shadow-xl"
+                    className="absolute left-0 top-full z-50 mt-2 max-h-60 w-full min-w-48 overflow-y-auto no-scrollbar rounded-lg border border-gray-700 bg-gray-800 shadow-xl"
                 >
                     {countries.map((country) => (
                         <li
